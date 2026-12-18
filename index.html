@@ -909,6 +909,10 @@ details.credits a { color: var(--muted); }
 @keyframes burst { from { transform: rotate(var(--r)) translateY(0); opacity: 1; } to { transform: rotate(var(--r)) translateY(-150px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
 
+@media (min-width: 901px) {
+  .stage { align-items: start; }
+  .phone { position: sticky; top: 28px; min-height: 520px; }
+}
 @media (max-width: 900px) {
   .stage { grid-template-columns: minmax(0, 1fr); gap: 32px; justify-items: center; }
   .phone { order: -1; }
