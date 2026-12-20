@@ -182,6 +182,10 @@ details.credits a { color: var(--muted); }
 .livebar.teaser { margin-top: 22px; }
 .livebar.teaser .t b { display: block; margin-bottom: 2px; }
 .mq img.inset { position: absolute; right: 8px; top: 8px; width: 38%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 6px 14px rgba(0,0,0,.4); z-index: 1; inset: 8px 8px auto auto; }
+.chefsec { margin-top: 22px; }
+.chefrow { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none; }
+.chefrow::-webkit-scrollbar { display: none; }
+.chefrow .chef1 { flex: 0 0 86%; margin-top: 0; scroll-snap-align: start; }
 .chef1 { margin-top: 18px; display: flex; gap: 14px; align-items: stretch; padding: 10px; border-radius: 22px; border: 1px solid rgba(235,169,74,.3); background: linear-gradient(160deg, rgba(235,169,74,.09), rgba(235,169,74,.015) 65%); }
 .chef1 .cimg { position: relative; flex: none; width: 42%; aspect-ratio: 4 / 5; border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: var(--raised); }
 .chef1 .cimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1267,13 +1271,21 @@ details.credits a { color: var(--muted); }
       '<button class="livebar teaser" data-a="go" data-v="around">' + ph(sb).replace('</span>', '<span class="dot"></span></span>') + '<span class="t"><b>Seen it on another table?</b>See what’s trending here right now</span><span class="ar" aria-hidden="true">→</span></button>' +
       chefHTML();
   }
-  var CHEF = { id: 'sk', line: 'Baked to order in a cast-iron pan: herby greens, soft eggs, warm sourdough.' };
+  var CHEF = [
+    { id: 'sk', line: 'Baked to order in a cast-iron pan: herby greens, soft eggs, warm sourdough.' },
+    { id: 'ms', line: 'Garlicky wild mushrooms on toasted sourdough, finished with thyme and parmesan.' },
+    { id: 'cb', line: 'Slow-steeped for 16 hours, topped with a cloud of maple cream.' },
+    { id: 'tm', line: 'Espresso-soaked layers and mascarpone, made fresh every morning.' }
+  ];
   function chefHTML() {
-    var x = byId(CHEF.id); if (!x || x.soldOut) return '';
-    var inC = S.cart[x.id];
-    return '<div class="chef1"><button class="cimg" data-a="open" data-v="' + x.id + '" aria-label="See ' + esc(x.name) + '"><img src="img/' + x.id + '.jpg" alt="" loading="lazy" decoding="async"><span class="ctag">#ChefsTodaySpecial</span></button>' +
-      '<div class="cb"><b>' + x.name + '</b><p>' + CHEF.line + '</p><div class="cr"><span class="price">' + rs(x.price) + '</span>' +
-      (inC ? '<span class="cin">✓ In your order</span>' : '<button class="cadd" data-a="add" data-v="' + x.id + '">Add</button>') + '</div></div></div>';
+    var L = CHEF.filter(function (c) { var x = byId(c.id); return x && !x.soldOut; });
+    if (!L.length) return '';
+    return '<div class="sec chefsec"><h3>#ChefsTodaySpecial</h3><span>' + L.length + ' picks · swipe →</span></div><div class="chefrow">' + L.map(function (c) {
+      var x = byId(c.id), inC = S.cart[x.id];
+      return '<div class="chef1"><button class="cimg" data-a="open" data-v="' + x.id + '" aria-label="See ' + esc(x.name) + '"><img src="img/' + x.id + '.jpg" alt="" loading="lazy" decoding="async"><span class="ctag">Chef’s pick</span></button>' +
+        '<div class="cb"><b>' + x.name + '</b><p>' + c.line + '</p><div class="cr"><span class="price">' + rs(x.price) + '</span>' +
+        (inC ? '<span class="cin">✓ In your order</span>' : '<button class="cadd" data-a="add" data-v="' + x.id + '">Add</button>') + '</div></div></div>';
+    }).join('') + '</div>';
   }
   function chartsHTML() {
     return '<div class="sec"><h3>Topping the <em class="gtext" style="font-style:italic">charts</em></h3><span>#ChefsSpecial · today</span></div><div class="charts">' +
