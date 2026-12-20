@@ -18,14 +18,14 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(232,176,75,.10), transparent 70%), var(--bg); color: var(--fg); font-family: var(--sans); font-weight: 300; line-height: 1.6; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 22px 56px; }
+main { max-width: 620px; margin: 0 auto; padding: 36px 22px 48px; }
 .logo { display: block; width: 210px; height: auto; margin-bottom: 26px; }
 h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 7vw, 2.8rem); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.01em; }
 h1 em { font-style: italic; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lead { font-size: 1.02rem; color: var(--muted); margin: 0 0 24px; }
 .cta { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; background: var(--grad); color: #1A120A; font-weight: 600; font-size: .92rem; text-decoration: none; }
 .cta:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-h2 { font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 40px 0 12px; }
+h2 { font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 30px 0 10px; }
 p { margin: 0 0 12px; }
 b { font-weight: 600; color: var(--fg); }
 .funnel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 12px; font-size: .86rem; }
@@ -52,54 +52,36 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   <img class="logo" src="logo-dark.svg" alt="TasteMatch">
 
   <h1>Order what’s <em>on your mind.</em></h1>
-  <p class="lead">A one-page spec for the TasteMatch MVP: a QR ordering experience for cafés, built as a product solutioning case.</p>
+  <p class="lead">TasteMatch MVP: QR ordering for cafés. A product solutioning case.</p>
   <a class="cta" href="/">Try the demo →</a>
 
-  <h2>How I got to cafés</h2>
-  <p>I started with the whole eating-out ordering journey and compared four formats:</p>
+  <h2>Why cafés</h2>
   <div class="funnel"><span>Casual dining</span><span>Fine dine</span><span>Cafés &amp; breweries</span><i>→</i><span class="on">Cafés</span></div>
-  <p>Cafés stood out: lots of first-time guests, menus people don’t know, and staff too busy to explain every dish.</p>
+  <p>Lots of first-timers, unfamiliar menus, busy staff.</p>
 
   <h2>The problem</h2>
-  <p>Guests know what they feel like, say <b>“something cold, not too sweet”</b>. But the menu is just names and prices: they can’t see the dish, its size or what’s in it. So they hesitate, wait for staff, or play safe.</p>
-  <p>And when something great lands on the next table, there’s no easy way to find out what it is.</p>
+  <p>Guests know what they’re craving, but a menu is just names and prices. And when something great lands on the next table, there’s no easy way to order it.</p>
 
   <h2>Who it’s for</h2>
-  <div class="cards">
-    <div class="card"><b>Guests</b><p>First-timers and groups at mid-sized cafés.</p></div>
-    <div class="card"><b>Café owners</b><p>Fewer changed orders, bigger bills, more repeat visits.</p></div>
-    <div class="card"><b>Staff</b><p>Clear orders on a screen, fewer interruptions.</p></div>
-  </div>
+  <p>First-timers and groups at mid-sized cafés, and the café owners who want bigger bills and repeat visits.</p>
 
-  <h2>The MVP, step by step</h2>
+  <h2>The MVP</h2>
   <ol class="steps">
-    <li><span class="n">1</span><p><b>Scan.</b> The QR on the table opens the menu. No app, no download.</p></li>
-    <li><span class="n">2</span><p><b>Say what’s on your mind.</b> Type a craving or tap a mood, and get three picks.</p></li>
-    <li><span class="n">3</span><p><b>Or spot it nearby.</b> The Live tab shows dishes that just landed on other tables. Tap “Me too”.</p></li>
-    <li><span class="n">4</span><p><b>See it first.</b> The café’s real photo, portion, allergens and a short “how it’s made” clip, plus one dish or drink that goes best with it.</p></li>
-    <li><span class="n">5</span><p><b>Order.</b> One-tap sign-in with WhatsApp or a text code, one clean checkout, and a big “Cheers!”. Prefer chat? The whole order can be placed in the café’s WhatsApp too.</p></li>
-    <li><span class="n">6</span><p><b>One ping, then pay.</b> A single “your order is ready” message, then pay from the phone: UPI, card, WhatsApp Pay or at the counter.</p></li>
-    <li><span class="n">7</span><p><b>Share and come back.</b> Share a loved dish to Instagram, tagging the café, plus a receipt, a quick rating and 15% off the next visit.</p></li>
+    <li><span class="n">1</span><p><b>Scan</b> the table QR. No app.</p></li>
+    <li><span class="n">2</span><p><b>Pick</b> by craving, mood, or what’s on the next table.</p></li>
+    <li><span class="n">3</span><p><b>See it</b>: the real dish, what’s in it, and its best pairing.</p></li>
+    <li><span class="n">4</span><p><b>Order</b> in the app or on WhatsApp. One “ready” ping.</p></li>
+    <li><span class="n">5</span><p><b>Pay</b> by UPI, card or WhatsApp Pay, share to Instagram, get 15% off next time.</p></li>
   </ol>
 
-  <h2>Fast follow-up: phase 2</h2>
-  <p>With the MVP in place, the next step is the growth journey:</p>
+  <h2>Phase 2: growth</h2>
   <ul class="dots">
-    <li><b>Acquisition:</b> table QR codes, plus dishes guests share to Instagram and WhatsApp.</li>
-    <li><b>Activation:</b> the first order placed within a couple of minutes of scanning.</li>
-    <li><b>Retention:</b> the next-visit offer, “same again” reorders and WhatsApp updates.</li>
-    <li><b>Making it real:</b> live payments, WhatsApp Business messages and the café’s kitchen screen.</li>
+    <li><b>Acquisition:</b> table QRs and dishes shared on Instagram.</li>
+    <li><b>Activation:</b> first order within a couple of minutes.</li>
+    <li><b>Retention:</b> next-visit offer and one-tap “same again”.</li>
   </ul>
 
-  <h2>How we’ll know it works</h2>
-  <ul class="dots">
-    <li>Minutes from scanning to the first order (target: a couple of minutes)</li>
-    <li>Dishes rated “looked and tasted like the photo”</li>
-    <li>Orders that add the suggested pairing</li>
-    <li>Guests who come back within 30 days</li>
-  </ul>
-
-  <p class="note">This is a clickable prototype: sign-in, WhatsApp, payments and the café’s data are simulated, and no money moves. <a href="/">Open the demo</a>, ideally on your phone.</p>
+  <p class="note">A clickable prototype: payments, WhatsApp and sign-in are simulated. <a href="/">Open the demo</a>, ideally on your phone.</p>
 </main>
 </body>
 </html>
