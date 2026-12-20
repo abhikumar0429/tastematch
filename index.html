@@ -58,7 +58,9 @@ details.credits a { color: var(--muted); }
 .phone { width: 390px; height: min(844px, calc(100vh - 56px)); min-height: 640px; border-radius: 50px; border: 9px solid #05080C; background: var(--bg); color: var(--fg); position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 50px 100px rgba(0,0,0,.6), 0 0 0 1px rgba(244,236,225,.08); }
 .notch { position: absolute; top: 9px; left: 50%; width: 108px; height: 28px; margin-left: -54px; background: #05080C; border-radius: 18px; z-index: 60; }
 .top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 46px 20px 4px; }
-.cafe { display: flex; align-items: center; gap: 10px; }
+.cafe { display: flex; align-items: center; gap: 10px; position: relative; }
+.cafe .tmb { position: absolute; left: 16px; top: -9px; width: 80px; height: 20px; pointer-events: none; }
+.cafe .tmb svg { display: block; }
 .cafe .tmlogo { display: block; flex: none; width: 40px; height: 40px; margin: -4px 0 0 -4px; }
 .cafe .tmlogo svg { width: 100%; height: 100%; display: block; }
 .cafe .tmlogo .lockup { width: 100%; height: auto; display: block; }
@@ -180,6 +182,19 @@ details.credits a { color: var(--muted); }
 .livebar.teaser { margin-top: 22px; }
 .livebar.teaser .t b { display: block; margin-bottom: 2px; }
 .mq img.inset { position: absolute; right: 8px; top: 8px; width: 38%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 6px 14px rgba(0,0,0,.4); z-index: 1; inset: 8px 8px auto auto; }
+.chef1 { margin-top: 24px; display: flex; gap: 14px; align-items: stretch; padding: 10px; border-radius: 22px; border: 1px solid rgba(235,169,74,.3); background: linear-gradient(160deg, rgba(235,169,74,.09), rgba(235,169,74,.015) 65%); }
+.chef1 .cimg { position: relative; flex: none; width: 42%; aspect-ratio: 4 / 5; border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: var(--raised); }
+.chef1 .cimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chef1 .ctag { position: absolute; left: 8px; top: 8px; right: 8px; font-size: .5rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; background: var(--grad); color: #1A120A; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chef1 .cb { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 4px 4px 4px 0; }
+.chef1 .cb b { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.1; }
+.chef1 .cb p { margin: 6px 0 12px; font-size: .78rem; line-height: 1.4; color: var(--muted); }
+.chef1 .cr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chef1 .price { font-family: var(--serif); font-size: 1.15rem; }
+.chef1 .cadd { height: 34px; padding: 0 18px; border-radius: 17px; border: 0; background: var(--grad); color: #1A120A; font-weight: 600; font-size: .75rem; }
+.chef1 .cin { font-size: .72rem; color: var(--muted); }
+.hacts button.igb { background: linear-gradient(135deg, rgba(254,218,117,.92), rgba(250,126,30,.92) 30%, rgba(214,41,118,.92) 60%, rgba(150,47,191,.92) 85%); color: #fff; }
+.lrow button.ic.igb { background: linear-gradient(135deg, #FEDA75, #FA7E1E 30%, #D62976 60%, #962FBF 85%); color: #fff; }
 .prs { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin: 0 -20px; padding: 2px 20px 6px; scrollbar-width: none; overscroll-behavior-x: contain; }
 .prs::-webkit-scrollbar { display: none; }
 .pr { flex: 0 0 86%; scroll-snap-align: start; display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 20px; border: 1px solid rgba(235,169,74,.28); background: linear-gradient(160deg, rgba(235,169,74,.08), rgba(235,169,74,.015) 65%); }
@@ -970,7 +985,7 @@ details.credits a { color: var(--muted); }
   <div class="phone" id="phone">
     <div class="notch"></div>
     <header class="top">
-      <div class="cafe"><i class="tmlogo" id="tmlogo" role="img" aria-label="TasteMatch"></i><span>Your Café · Table 07 · Dine-in</span></div>
+      <div class="cafe"><i class="tmlogo" id="tmlogo" role="img" aria-label="TasteMatch"></i><i class="tmb" aria-hidden="true"><svg viewBox="0 0 80 20" width="80" height="20"><defs><linearGradient id="tmbg" x1="0" x2="1"><stop offset="0" stop-color="#F1C46A"/><stop offset=".55" stop-color="#E8B04B"/><stop offset="1" stop-color="#E07A3A" stop-opacity=".9"/></linearGradient></defs><path d="M1 17.5C14 12 34 6.5 66 3.2l.6 1.6C42 8.6 20 13.6 3.2 19.4z" fill="url(#tmbg)"/><circle cx="74.5" cy="3.6" r="2.6" fill="#E46A33"/></svg></i><span>Your Café · Table 07 · Dine-in</span></div>
       <div class="tr">
         <button class="bag" data-a="go" data-v="order" aria-label="Open order"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="bagn"></span></button>
       </div>
@@ -1081,6 +1096,7 @@ details.credits a { color: var(--muted); }
   function rs(n) { return '₹' + n; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ph(it, alt, reel) { return '<span class="ph"><img src="img/' + it.id + '.jpg" alt="' + (alt ? esc(it.name) : '') + '" loading="lazy" decoding="async">' + (reel ? '<span class="pv" data-a="reel" data-v="' + it.id + '" role="button" aria-label="Watch how ' + esc(it.name) + ' is made">' + PLAY + ' 15s</span>' : '') + '</span>'; }
+  var IGB = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>';
   var IG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
   var FB = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>';
   var GG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12h-8M20 12a8 8 0 1 1-2.4-5.7"/></svg>';
@@ -1236,9 +1252,18 @@ details.credits a { color: var(--muted); }
     var sb = byId('sb');
     return roundNote().replace('margin-top:18px', 'margin-top:0') + '<span class="lbl">' + greet() + '!!</span><h2 class="hd2">What’s on <em class="gtext">your mind?</em></h2>' + askBar() +
       '<div class="chips">' + PROMPTS.map(function (q) { return '<button class="chip" data-a="ask" data-v="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>' +
-      '<div class="sec" style="margin-top:26px"><h3>Eat by <em class="gtext" style="font-style:italic">mood</em></h3><span>whole menu</span></div><div class="cats">' +
+      '<div class="sec" style="margin-top:26px"><h3>Eat by <em class="gtext" style="font-style:italic">mood</em></h3></div><div class="cats">' +
       MOODS.map(function (m) { return '<button data-a="mood" data-v="' + esc(m) + '">' + ph(byId(MOODEX[m])) + esc(m) + '</button>'; }).join('') + '</div>' +
+      chefHTML() +
       '<button class="livebar teaser" data-a="go" data-v="around">' + ph(sb).replace('</span>', '<span class="dot"></span></span>') + '<span class="t"><b>Seen it on another table?</b>See what’s trending here right now</span><span class="ar" aria-hidden="true">→</span></button>';
+  }
+  var CHEF = { id: 'sk', line: 'Baked to order in a cast-iron pan: herby greens, soft eggs, warm sourdough.' };
+  function chefHTML() {
+    var x = byId(CHEF.id); if (!x || x.soldOut) return '';
+    var inC = S.cart[x.id];
+    return '<div class="chef1"><button class="cimg" data-a="open" data-v="' + x.id + '" aria-label="See ' + esc(x.name) + '"><img src="img/' + x.id + '.jpg" alt="" loading="lazy" decoding="async"><span class="ctag">#ChefsTodaySpecial</span></button>' +
+      '<div class="cb"><b>' + x.name + '</b><p>' + CHEF.line + '</p><div class="cr"><span class="price">' + rs(x.price) + '</span>' +
+      (inC ? '<span class="cin">✓ In your order</span>' : '<button class="cadd" data-a="add" data-v="' + x.id + '">Add</button>') + '</div></div></div>';
   }
   function chartsHTML() {
     return '<div class="sec"><h3>Topping the <em class="gtext" style="font-style:italic">charts</em></h3><span>#ChefsSpecial · today</span></div><div class="charts">' +
@@ -1277,9 +1302,6 @@ details.credits a { color: var(--muted); }
     var h = '<span class="lbl">Live in the café</span><h2 class="hd2">Trending <em class="gtext">here</em></h2><p class="sub">What other tables are having, and what guests love most. Tap any dish, then Me too.</p>' +
       '<div class="sec" style="margin-top:22px"><h3>Just <em class="gtext" style="font-style:italic">landed</em></h3><span>live</span></div><div class="lnd">' +
       S.feed.map(function (e, i) { var x = byId(e.id); return '<div class="lcard' + (i === 0 && e.isNew ? ' new' : '') + '"><img src="img/' + x.id + '.jpg" alt="" loading="lazy" decoding="async"><button class="cover" data-a="open" data-v="' + x.id + '" aria-label="' + esc(x.name) + ', Table ' + e.t + '"></button><span class="ago">' + (i === 0 && e.isNew ? '<i></i>' : '') + (e.ago ? e.ago + ' min ago' : 'just now') + '</span><div class="lm"><b>' + x.name + '</b><span>Table ' + e.t + ' · ' + rs(x.price) + '</span><button class="metoo" data-a="add" data-v="' + x.id + '">Me too</button></div></div>'; }).join('') + '</div>' +
-      '<div class="sec"><h3>Loved <em class="gtext" style="font-style:italic">this week</em></h3><span>ordered · rated · shared · paired</span></div><div class="tq mq">' +
-      metricQ().map(function (q) { return '<button data-a="open" data-v="' + q.x.id + '" aria-label="' + esc(q.n) + ', ' + q.w.toLowerCase() + '"><img src="img/' + q.x.id + '.jpg" alt="" loading="lazy" decoding="async">' + (q.y ? '<img class="inset" src="img/' + q.y.id + '.jpg" alt="" loading="lazy" decoding="async">' : '') + '<span class="w">' + q.w + '</span><span class="n">' + q.n + '<small>' + q.c + '</small></span></button>'; }).join('') + '</div>' +
-      pairsHTML() + chartsHTML() +
       '<div class="sec"><h3>Table by <em class="gtext" style="font-style:italic">table</em></h3><span>tap one</span></div>' +
       '<div class="floor" aria-label="Café floor map"><div class="bar">Coffee bar</div><span class="win">window</span>' +
       TABLES.map(function (t) {
@@ -1294,6 +1316,8 @@ details.credits a { color: var(--muted); }
         '<p class="privacy"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only dishes are shown, never people. Counts appear only above 10 orders.</p></div>';
     }
     h += '<button class="describe" data-a="askd"><span>“The sizzling thing with ice cream…”</span><b>Describe it</b></button>';
+    h += '<div class="sec"><h3>Loved <em class="gtext" style="font-style:italic">this week</em></h3><span>ordered · rated · shared · paired</span></div><div class="tq mq">' +
+      metricQ().map(function (q) { return '<button data-a="open" data-v="' + q.x.id + '" aria-label="' + esc(q.n) + ', ' + q.w.toLowerCase() + '"><img src="img/' + q.x.id + '.jpg" alt="" loading="lazy" decoding="async">' + (q.y ? '<img class="inset" src="img/' + q.y.id + '.jpg" alt="" loading="lazy" decoding="async">' : '') + '<span class="w">' + q.w + '</span><span class="n">' + q.n + '<small>' + q.c + '</small></span></button>'; }).join('') + '</div>';
     return h;
   }
   function menu() {
@@ -1363,7 +1387,7 @@ details.credits a { color: var(--muted); }
     return '<div class="loved"><div class="sec" style="margin-top:0"><h3>Loved it? <em class="gtext" style="font-style:italic">Share it</em></h3><span>' + (S.order >= 4 ? 'served' : 'on its way') + '</span></div>' +
       ids.map(function (id) { var x = byId(id); return '<div class="lrow">' + ph(x) + '<div class="t">' + x.name + '<small>' + (S.cart[id] ? 'Ordered tonight' : 'You liked this') + '</small></div>' +
         '<button class="ic' + (S.liked[id] ? ' on' : '') + '" data-a="like" data-v="' + id + '" aria-label="Like ' + esc(x.name) + '" aria-pressed="' + !!S.liked[id] + '">' + heart(S.liked[id]) + '</button>' +
-        '<button class="ic ig" data-a="share" data-v="' + id + '" aria-label="Share ' + esc(x.name) + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>'; }).join('') + '</div>';
+        '<button class="ic ig igb" data-a="share" data-v="' + id + '" aria-label="Share ' + esc(x.name) + ' on Instagram">' + IGB + '</button></div>'; }).join('') + '</div>';
   }
   function shareHTML() {
     var x = byId(S.share); if (!x) return '';
@@ -1416,7 +1440,7 @@ details.credits a { color: var(--muted); }
     var p = x.pair && byId(x.pair);
     var segs = function (n) { var o = ''; for (var i = 1; i <= 5; i++) o += '<i class="' + (i <= n ? 'f' : '') + '"></i>'; return o; };
     var h = '<div class="ov"><button class="scrim" data-a="close" aria-label="Close"></button><div class="sheet" role="dialog" aria-label="' + esc(x.name) + '">' +
-      '<div class="hero">' + ph(x, true) + '<span class="grab"></span><span class="hacts"><button class="' + (S.liked[x.id] ? 'on' : '') + '" data-a="like" data-v="' + x.id + '" aria-label="' + (S.liked[x.id] ? 'Unlike' : 'Like') + ' ' + esc(x.name) + '" aria-pressed="' + !!S.liked[x.id] + '">' + heart(S.liked[x.id]) + '</button><button data-a="share" data-v="' + x.id + '" aria-label="Share ' + esc(x.name) + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></span><button class="x" data-a="close" aria-label="Close">✕</button>' +
+      '<div class="hero">' + ph(x, true) + '<span class="grab"></span><span class="hacts"><button class="' + (S.liked[x.id] ? 'on' : '') + '" data-a="like" data-v="' + x.id + '" aria-label="' + (S.liked[x.id] ? 'Unlike' : 'Like') + ' ' + esc(x.name) + '" aria-pressed="' + !!S.liked[x.id] + '">' + heart(S.liked[x.id]) + '</button><button class="igb" data-a="share" data-v="' + x.id + '" aria-label="Share ' + esc(x.name) + ' on Instagram">' + IGB + '</button></span><button class="x" data-a="close" aria-label="Close">✕</button>' +
       '<button class="watch" data-a="reel" data-v="' + x.id + '"><i>' + PLAY.replace('currentColor', '#120D0A') + '</i>How it’s made</button><span class="tag">' + (x.soldOut ? 'Sold out today' : x.orders + ' ordered today') + '</span></div>' +
       '<div class="sbody"><h4><span>' + x.name + '</span><span class="price">' + rs(x.price) + '</span></h4><p class="tastes">' + x.tastes + '</p>' +
       '<p class="asshown"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8DBF8F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Served as shown.</b> This is a photo of this café’s own plate, in the portion below. If it arrives different, we remake it.</span></p>' +
