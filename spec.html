@@ -41,9 +41,17 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
 .card b { display: block; margin-bottom: 4px; }
 .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+.cards.feat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cards.feat .card { padding: 14px; }
+.cards.feat .card b { font-size: .9rem; }
+.cards.feat .card p { font-size: .82rem; line-height: 1.45; }
 .card .tag { display: inline-block; margin-bottom: 8px; font-size: .62rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 .card .need { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .card .need b { display: inline; margin: 0; }
+.kicker { margin: -12px 0 24px; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .82rem; }
+.flow span { padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(232,176,75,.35); background: rgba(232,176,75,.06); }
+.flow i { font-style: normal; color: var(--faint); }
 .dots li { position: relative; padding-left: 18px; margin-bottom: 8px; color: var(--muted); font-size: .95rem; }
 .dots li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .note { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: .84rem; }
@@ -55,7 +63,8 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   <img class="logo" src="logo-dark.svg" alt="TasteMatch">
 
   <h1>Order what’s <em>on your mind.</em></h1>
-  <p class="lead">TasteMatch MVP: QR ordering for cafés, from a craving to the right dish in a couple of minutes. A product solutioning case.</p>
+  <p class="lead">TasteMatch turns a craving, or a plate you spotted, into the right dish in a couple of minutes, from a QR code, with no app. <b>What you see is what arrives.</b></p>
+  <p class="kicker">MVP · QR ordering for cafés · a product solutioning case</p>
   <a class="cta" href="/">Try the demo →</a>
 
   <h2>Why cafés</h2>
@@ -77,15 +86,29 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
     <div class="card"><span class="tag">Café owner</span><b>Kabir, 38</b><p>Runs a 40-seat café. Busy weekends, too few staff, guests who order the same safe dishes and rarely come back.</p><p class="need"><b>Needs:</b> faster tables, bigger bills, regulars.</p></div>
   </div>
 
+  <h2>The journey, end to end</h2>
+  <div class="flow"><span>Scan QR</span><i>→</i><span>Sign in</span><i>→</i><span>Ask, browse or spot</span><i>→</i><span>Checkout</span><i>→</i><span>Cheers!</span><i>→</i><span>One “ready” ping</span><i>→</i><span>Pay</span><i>→</i><span>Receipt &amp; 15% off</span></div>
+
   <h2>How the MVP solves it</h2>
-  <ol class="steps">
-    <li><span class="n">1</span><p><b>Scan</b> the table QR. No app, sign in with WhatsApp or a text code.</p></li>
-    <li><span class="n">2</span><p><b>Say what’s on your mind</b>: type a craving, tap a mood, pick one of the chef’s 4 specials, or ask the AI barista (Claude). It only talks food.</p></li>
-    <li><span class="n">3</span><p><b>Seen it on another table?</b> See dishes that just landed nearby and tap “Me too”.</p></li>
-    <li><span class="n">4</span><p><b>See it before ordering</b>: the real photo, portion, ingredients, allergens and a “how it’s made” clip. Served as shown, or remade.</p></li>
-    <li><span class="n">5</span><p><b>Order</b> in the app or on WhatsApp, with one “Better together” pairing. Then one “ready” message, no spam.</p></li>
-    <li><span class="n">6</span><p><b>Pay</b> from the phone by UPI, card or WhatsApp Pay, rate the dish, share it to Instagram, and get 15% off the next visit.</p></li>
-  </ol>
+  <div class="cards feat">
+    <div class="card"><b>AI barista</b><p>“Cold, not too sweet.” Runs on Claude. Food, ingredients and health only; politely declines anything else.</p></div>
+    <div class="card"><b>Moods &amp; chef’s specials</b><p>Clean &amp; light, Protein-forward, Indulgent, Comfort classics, plus 4 dishes the chef picks for today.</p></div>
+    <div class="card"><b>Watch it being made</b><p>A short clip; each step adds its ingredient to a bar chart, with quantities written out.</p></div>
+    <div class="card"><b>“What’s that on table 03?”</b><p>See what just landed on other tables, check the café map, tap “Me too”.</p></div>
+    <div class="card"><b>One-tap order</b><p>Sign in with WhatsApp or a text code. One “Better together” pairing, then a big “Cheers!”.</p></div>
+    <div class="card"><b>All on WhatsApp too</b><p>Order, status, rating, offer and “Same again”, right in the café’s chat.</p></div>
+    <div class="card"><b>After ordering</b><p>Quiet tracking, one “ready” ping, a “looked like the photo?” check, pay by UPI, card or WhatsApp Pay.</p></div>
+    <div class="card"><b>Share &amp; come back</b><p>Instagram Story card tagged to the café, receipt, and 15% off the next visit.</p></div>
+  </div>
+
+  <h2>When things go wrong</h2>
+  <ul class="dots">
+    <li><b>Sold out after ordering:</b> a one-tap swap to the closest dish.</li>
+    <li><b>Wi-Fi drops:</b> the order is saved and retried, nothing lost.</li>
+    <li><b>Barista doesn’t understand, or “Will you marry me?”:</b> a friendly, food-only reply with suggestions.</li>
+    <li><b>Payment fails:</b> “No money was taken”, then try again, pay another way or call a server.</li>
+    <li><b>Kitchen side:</b> orders land on a kitchen screen; marking one ready sends the single ping.</li>
+  </ul>
 
   <h2>What it changes</h2>
   <div class="cards">
@@ -109,7 +132,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
     <li><b>Retention:</b> next-visit offer and one-tap “same again” on WhatsApp.</li>
   </ul>
 
-  <p class="note">A clickable prototype: payments, WhatsApp and sign-in are simulated; the AI barista runs on Claude. <a href="/">Open the demo</a>, ideally on your phone.</p>
+  <p class="note">A clickable prototype with a sample café and menu: order counts, ratings, table activity and nutrition values are illustrative. Login, WhatsApp and payments are simulated, so nothing is sent. The AI barista runs on Claude (food topics only). <a href="/">Open the demo</a>, ideally on your phone.</p>
 </main>
 </body>
 </html>
