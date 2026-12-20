@@ -177,6 +177,9 @@ details.credits a { color: var(--muted); }
 .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(8,13,20,.78)); }
 .tile .nm { position: absolute; left: 8px; right: 8px; bottom: 7px; z-index: 1; font-size: .7rem; font-weight: 500; line-height: 1.2; }
 .tile .ct { position: absolute; top: 7px; right: 7px; z-index: 1; font-size: .6rem; display: flex; align-items: center; gap: 3px; background: rgba(8,13,20,.55); padding: 2px 7px; border-radius: 8px; backdrop-filter: blur(4px); }
+.livebar.teaser { margin-top: 22px; }
+.livebar.teaser .t b { display: block; margin-bottom: 2px; }
+.mq img.inset { position: absolute; right: 8px; top: 8px; width: 38%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 6px 14px rgba(0,0,0,.4); z-index: 1; inset: 8px 8px auto auto; }
 .prs { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin: 0 -20px; padding: 2px 20px 6px; scrollbar-width: none; overscroll-behavior-x: contain; }
 .prs::-webkit-scrollbar { display: none; }
 .pr { flex: 0 0 86%; scroll-snap-align: start; display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 20px; border: 1px solid rgba(235,169,74,.28); background: linear-gradient(160deg, rgba(235,169,74,.08), rgba(235,169,74,.015) 65%); }
@@ -1207,6 +1210,23 @@ details.credits a { color: var(--muted); }
     return '<button class="ask" data-a="barista" data-v="app" aria-label="Ask your barista"><span class="q" id="phrot">' + PH[0] + '</span><span class="go" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="#120D0A"><path d="M12 2l2.2 6.3L20 10l-5.8 2L12 18l-2.2-6L4 10l5.8-1.7z"/></svg></span></button>';
   }
   /* Most-ordered dish per time window, no repeats: last 2, 4, 7 and 30 days */
+  function shares(x) { return Math.round(x.rN * .6 + x.d4 * .15 + (x.type === 'food' ? 6 : 0)); }
+  function metricQ() {
+    var used = {}, live = M.filter(function (x) { return !x.soldOut; });
+    function top(f, ok) { var c = live.filter(function (x) { return !used[x.id] && (!ok || ok(x)); }).sort(function (a, b) { return f(b) - f(a); })[0]; used[c.id] = 1; return c; }
+    var o = top(function (x) { return x.d4; });
+    var r = top(function (x) { return x.rating; }, function (x) { return x.rN >= 30; });
+    var sh = top(shares);
+    var pr = PAIRS.map(function (p) { return [byId(p[0]), byId(p[1])]; }).filter(function (p) { return !used[p[0].id] && !used[p[1].id] && !p[0].soldOut && !p[1].soldOut; })
+      .sort(function (a, b) { return (b[0].d4 + b[1].d4) - (a[0].d4 + a[1].d4); })[0];
+    var q = [
+      { w: 'Most ordered', x: o, n: o.name, c: o.d4 + ' orders this week' },
+      { w: 'Best rated', x: r, n: r.name, c: '★ ' + r.rating + ' · ' + r.rN + ' reviews' },
+      { w: 'Most shared', x: sh, n: sh.name, c: shares(sh) + ' shares' }
+    ];
+    if (pr) q.push({ w: 'Best pair', x: pr[0], y: pr[1], n: pr[0].name.split(',')[0] + ' + ' + pr[1].name.split(',')[0], c: Math.round(Math.min(pr[0].d4, pr[1].d4) * .45) + ' ordered together' });
+    return q;
+  }
   function trendQ() {
     var used = {}, W = [['Last 2 days', .5], ['Last 4 days', 1], ['Last 7 days', 1.7], ['Last 30 days', 6.8]];
     var live = M.filter(function (x) { return !x.soldOut; }).sort(function (a, b) { return b.d4 - a.d4; });
@@ -1216,15 +1236,16 @@ details.credits a { color: var(--muted); }
     var sb = byId('sb');
     return roundNote().replace('margin-top:18px', 'margin-top:0') + '<span class="lbl">' + greet() + '!!</span><h2 class="hd2">What’s on <em class="gtext">your mind?</em></h2>' + askBar() +
       '<div class="chips">' + PROMPTS.map(function (q) { return '<button class="chip" data-a="ask" data-v="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>' +
-      '<div class="sec"><h3>Seen it on <em class="gtext" style="font-style:italic">another table?</em></h3><span>live</span></div><button class="livebar" style="margin-top:0" data-a="go" data-v="around">' + ph(sb).replace('</span>', '<span class="dot"></span></span>') + '<span class="t"><b>Table 03</b> just got the Sizzling Brownie. See what every table is having, and order the same.</span><span class="ar">→</span></button>' +
-      '<div class="sec" style="margin-top:30px"><h3>Eat by <em class="gtext" style="font-style:italic">mood</em></h3><span>whole menu</span></div><div class="cats">' +
+      '<div class="sec" style="margin-top:26px"><h3>Eat by <em class="gtext" style="font-style:italic">mood</em></h3><span>whole menu</span></div><div class="cats">' +
       MOODS.map(function (m) { return '<button data-a="mood" data-v="' + esc(m) + '">' + ph(byId(MOODEX[m])) + esc(m) + '</button>'; }).join('') + '</div>' +
-      '<div class="sec"><h3>Topping the <em class="gtext" style="font-style:italic">charts</em></h3><span>#ChefsSpecial · today</span></div><div class="charts">' +
+      '<button class="livebar teaser" data-a="go" data-v="around">' + ph(sb).replace('</span>', '<span class="dot"></span></span>') + '<span class="t"><b>Seen it on another table?</b>See what’s trending here right now</span><span class="ar" aria-hidden="true">→</span></button>';
+  }
+  function chartsHTML() {
+    return '<div class="sec"><h3>Topping the <em class="gtext" style="font-style:italic">charts</em></h3><span>#ChefsSpecial · today</span></div><div class="charts">' +
       M.filter(function (x) { return !x.soldOut; }).sort(function (x, y) { return y.orders - x.orders; }).slice(0, 6).map(function (x, i) {
         return '<div class="chart"><img src="img/' + x.id + '.jpg" alt="" loading="lazy" decoding="async"><button class="cover" data-a="reel" data-v="' + x.id + '" aria-label="Watch how ' + esc(x.name) + ' is made"></button><span class="rk">0' + (i + 1) + '</span>' + (i === 0 ? '<span class="chef">#CHEFSSPECIAL</span>' : '') +
           '<div class="meta"><b>' + x.name + '</b><span>' + x.orders + ' orders today · ' + x.tastes.split(',')[0] + '</span><div class="row2"><span class="price">' + rs(x.price) + '</span><button class="add" data-a="add" data-v="' + x.id + '" aria-label="Add ' + esc(x.name) + '">+</button></div></div></div>';
-      }).join('') + '</div>' +
-      pairsHTML();
+      }).join('') + '</div>';
   }
   function pairsHTML() {
     var L = PAIRS.map(function (p) { return [byId(p[0]), byId(p[1])]; }).filter(function (p) { return !p[0].soldOut && !p[1].soldOut; })
@@ -1253,9 +1274,12 @@ details.credits a { color: var(--muted); }
   }
   function around() {
     var sel = TABLES.filter(function (t) { return t.t === S.table; })[0];
-    var h = '<span class="lbl">Live in the café</span><h2 class="hd2">Around <em class="gtext">you</em></h2><p class="sub">Something beautiful on another table? Here’s what just landed. Tap it, then Me too.</p>' +
+    var h = '<span class="lbl">Live in the café</span><h2 class="hd2">Trending <em class="gtext">here</em></h2><p class="sub">What other tables are having, and what guests love most. Tap any dish, then Me too.</p>' +
       '<div class="sec" style="margin-top:22px"><h3>Just <em class="gtext" style="font-style:italic">landed</em></h3><span>live</span></div><div class="lnd">' +
       S.feed.map(function (e, i) { var x = byId(e.id); return '<div class="lcard' + (i === 0 && e.isNew ? ' new' : '') + '"><img src="img/' + x.id + '.jpg" alt="" loading="lazy" decoding="async"><button class="cover" data-a="open" data-v="' + x.id + '" aria-label="' + esc(x.name) + ', Table ' + e.t + '"></button><span class="ago">' + (i === 0 && e.isNew ? '<i></i>' : '') + (e.ago ? e.ago + ' min ago' : 'just now') + '</span><div class="lm"><b>' + x.name + '</b><span>Table ' + e.t + ' · ' + rs(x.price) + '</span><button class="metoo" data-a="add" data-v="' + x.id + '">Me too</button></div></div>'; }).join('') + '</div>' +
+      '<div class="sec"><h3>Loved <em class="gtext" style="font-style:italic">this week</em></h3><span>ordered · rated · shared · paired</span></div><div class="tq mq">' +
+      metricQ().map(function (q) { return '<button data-a="open" data-v="' + q.x.id + '" aria-label="' + esc(q.n) + ', ' + q.w.toLowerCase() + '"><img src="img/' + q.x.id + '.jpg" alt="" loading="lazy" decoding="async">' + (q.y ? '<img class="inset" src="img/' + q.y.id + '.jpg" alt="" loading="lazy" decoding="async">' : '') + '<span class="w">' + q.w + '</span><span class="n">' + q.n + '<small>' + q.c + '</small></span></button>'; }).join('') + '</div>' +
+      pairsHTML() + chartsHTML() +
       '<div class="sec"><h3>Table by <em class="gtext" style="font-style:italic">table</em></h3><span>tap one</span></div>' +
       '<div class="floor" aria-label="Café floor map"><div class="bar">Coffee bar</div><span class="win">window</span>' +
       TABLES.map(function (t) {
@@ -1270,8 +1294,6 @@ details.credits a { color: var(--muted); }
         '<p class="privacy"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only dishes are shown, never people. Counts appear only above 10 orders.</p></div>';
     }
     h += '<button class="describe" data-a="askd"><span>“The sizzling thing with ice cream…”</span><b>Describe it</b></button>';
-    h += '<div class="sec"><h3>Trending <em class="gtext" style="font-style:italic">here</em></h3><span>most ordered, by time</span></div><div class="tq">' +
-      trendQ().map(function (q) { return '<button data-a="open" data-v="' + q.x.id + '" aria-label="' + esc(q.x.name) + ', most ordered in the ' + q.w.toLowerCase() + '"><img src="img/' + q.x.id + '.jpg" alt="" loading="lazy" decoding="async"><span class="w">' + q.w + '</span><span class="n">' + q.x.name + '<small>' + q.c + ' orders</small></span></button>'; }).join('') + '</div>';
     return h;
   }
   function menu() {
@@ -1978,7 +2000,7 @@ details.credits a { color: var(--muted); }
     sc.dataset.tab = S.tab; sc.scrollTop = keep;
     var n = count();
     document.getElementById('bagn').innerHTML = n ? '<span class="c">' + n + '</span>' : '';
-    var tabs = [['home', 'For you', '<path d="M12 3l2.2 6.3L20 11l-5.8 2L12 19l-2.2-6L4 11l5.8-1.7z"/>'], ['menu', 'Menu', '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>'], ['around', 'Live', '<circle cx="12" cy="12" r="2.4"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>'], ['order', S.order >= 0 ? 'Status' : 'Order', '<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>']];
+    var tabs = [['home', 'For you', '<path d="M12 3l2.2 6.3L20 11l-5.8 2L12 19l-2.2-6L4 11l5.8-1.7z"/>'], ['menu', 'Menu', '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>'], ['around', 'Trending', '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'], ['order', S.order >= 0 ? 'Status' : 'Order', '<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>']];
     document.getElementById('nav').innerHTML = tabs.map(function (t) { return '<button class="' + ((S.tab === t[0] || (t[0] === 'home' && S.tab === 'explore')) ? 'on' : '') + '" data-a="go" data-v="' + t[0] + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">' + t[2] + '</svg>' + t[1] + (t[0] === 'order' && n && S.order < 0 ? '<span class="cnt">' + n + '</span>' : '') + (t[0] === 'around' && S.tab !== 'around' ? '<span class="live" aria-hidden="true"></span>' : '') + '</button>'; }).join('');
     var cb = document.getElementById('cbar');
     cb.innerHTML = (n && S.tab !== 'order' && S.order < 0 && !S.paid && !S.bye) ? '<button class="cartbar" data-a="go" data-v="order"><span class="n">' + n + '</span><span class="t">' + rs(total()) + ' · taxes extra</span><span class="g">Review order →</span></button>' : '';
