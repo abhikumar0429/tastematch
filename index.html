@@ -953,6 +953,39 @@ details.credits a { color: var(--muted); }
 @keyframes slidein { from { transform: translateX(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes flash { 0% { background: rgba(235,169,74,.12); } 100% { background: transparent; } }
 @keyframes burst { from { transform: rotate(var(--r)) translateY(0); opacity: 1; } to { transform: rotate(var(--r)) translateY(-150px); opacity: 0; } }
+/* Chef's today: a branch of four dishes around a glowing centre */
+.cbloom { position: relative; width: 100%; aspect-ratio: 1 / 1.25; max-width: 380px; margin: 4px auto 0; }
+.cbloom .cbr { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cbloom .cbr path { fill: none; stroke: rgba(232,176,75,.42); stroke-width: .5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.cbloom .cbr .lf { fill: rgba(141,191,143,.55); }
+.cbloom .ccore { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 25%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, #F1C46A, #E8B04B 45%, #E07A3A); color: #1A120A; box-shadow: 0 0 0 6px rgba(232,176,75,.10), 0 0 28px rgba(232,176,75,.35); animation: cglow 3.6s ease-in-out infinite; z-index: 2; }
+.cbloom .ccore span { font-family: var(--serif); font-size: .82rem; line-height: 1.05; font-weight: 500; }
+@keyframes cglow { 50% { box-shadow: 0 0 0 10px rgba(232,176,75,.06), 0 0 40px rgba(232,176,75,.5); } }
+.cbloom .cpetal { position: absolute; width: 42%; display: flex; flex-direction: column; align-items: center; text-align: center; transform: translate(-50%, -52px); z-index: 3; }
+.cbloom .p0, .cbloom .p1 { transform: translate(-50%, calc(-100% + 52px)); }
+.cbloom .p0 .cph, .cbloom .p1 .cph { order: 3; }
+.cbloom .p0 b, .cbloom .p1 b { order: 1; margin-top: 0; }
+.cbloom .p0 i, .cbloom .p1 i { order: 2; margin: 2px 0 10px; }
+.cbloom .p0 { left: 22%; top: 30%; } .cbloom .p1 { left: 78%; top: 30%; } .cbloom .p2 { left: 22%; top: 70%; } .cbloom .p3 { left: 78%; top: 70%; }
+.cbloom .cph { width: 104px; height: 104px; flex: none; border-radius: 50%; padding: 0; border: 1.5px solid rgba(232,176,75,.55); overflow: hidden; background: var(--raised); box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.cbloom .cph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cbloom .cplus, .cbloom .cok { position: absolute; right: calc(50% - 56px); width: 30px; height: 30px; border-radius: 50%; border: 0; display: grid; place-items: center; font-size: 1.1rem; font-weight: 600; line-height: 1; }
+.cbloom .cplus { background: var(--grad); color: #1A120A; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+.cbloom .p2 .cplus, .cbloom .p3 .cplus, .cbloom .p2 .cok, .cbloom .p3 .cok { top: 0; }
+.cbloom .p0 .cplus, .cbloom .p1 .cplus, .cbloom .p0 .cok, .cbloom .p1 .cok { bottom: 74px; }
+.cbloom .cok { background: var(--leaf); color: #10200F; font-size: .85rem; }
+.cbloom .cpetal b { margin-top: 8px; font-family: var(--serif); font-weight: 400; font-size: .98rem; line-height: 1.1; }
+.cbloom .cpetal i { margin-top: 2px; font-style: normal; font-size: .72rem; color: var(--muted); }
+/* first view only: branches grow, leaves open, dishes bloom out of the centre */
+.cbloom.go .cbr path { stroke-dashoffset: 1; animation: cgrow .9s ease-out forwards; animation-delay: var(--d); }
+.cbloom.go .cbr .lf { opacity: 0; animation: cfade .5s ease-out forwards; animation-delay: var(--d); }
+.cbloom.go .cpetal { opacity: 0; animation: cpop .6s cubic-bezier(.3,1.4,.5,1) forwards; animation-delay: var(--d); }
+.cbloom.go .ccore { animation: cpopc .5s ease-out both, cglow 3.6s ease-in-out .5s infinite; }
+@keyframes cgrow { to { stroke-dashoffset: 0; } }
+@keyframes cfade { to { opacity: 1; } }
+@keyframes cpop { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+@keyframes cpopc { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
 
 @media (min-width: 901px) {
@@ -1277,15 +1310,30 @@ details.credits a { color: var(--muted); }
     { id: 'cb', line: 'Slow-steeped for 16 hours, topped with a cloud of maple cream.' },
     { id: 'tm', line: 'Espresso-soaked layers and mascarpone, made fresh every morning.' }
   ];
+  var CHEF_BLOOMED = false;
   function chefHTML() {
-    var L = CHEF.filter(function (c) { var x = byId(c.id); return x && !x.soldOut; });
+    var L = CHEF.filter(function (c) { var x = byId(c.id); return x && !x.soldOut; }).slice(0, 4);
     if (!L.length) return '';
-    return '<div class="sec chefsec"><h3>#ChefsTodaySpecial</h3><span>' + L.length + ' picks · swipe →</span></div><div class="chefrow">' + L.map(function (c) {
-      var x = byId(c.id), inC = S.cart[x.id];
-      return '<div class="chef1"><button class="cimg" data-a="open" data-v="' + x.id + '" aria-label="See ' + esc(x.name) + '"><img src="img/' + x.id + '.jpg" alt="" loading="lazy" decoding="async"><span class="ctag">Chef’s pick</span></button>' +
-        '<div class="cb"><b>' + x.name + '</b><p>' + c.line + '</p><div class="cr"><span class="price">' + rs(x.price) + '</span>' +
-        (inC ? '<span class="cin">✓ In your order</span>' : '<button class="cadd" data-a="add" data-v="' + x.id + '">Add</button>') + '</div></div></div>';
-    }).join('') + '</div>';
+    var first = !CHEF_BLOOMED; if (first) setTimeout(function () { CHEF_BLOOMED = true; }, 2600);
+    // branches from the centre to each corner, with small leaves
+    var P = [[22, 30], [78, 30], [22, 70], [78, 70]];
+    var svg = '<svg class="cbr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + P.slice(0, L.length).map(function (p, k) {
+      var cx = (50 + p[0]) / 2 + (k % 2 ? 6 : -6), cy = (50 + p[1]) / 2 + (k < 2 ? 6 : -6);
+      var mx = (50 + 2 * cx + p[0]) / 4, my = (50 + 2 * cy + p[1]) / 4, ang = Math.atan2(p[1] - 50, p[0] - 50) * 180 / Math.PI;
+      return '<path d="M50 50 Q' + cx + ' ' + cy + ' ' + p[0] + ' ' + p[1] + '" pathLength="1" style="--d:' + (k * .12) + 's"/>' +
+        '<ellipse class="lf" cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" rx="2.6" ry="1.1" transform="rotate(' + (ang + 35).toFixed(0) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ')" style="--d:' + (.5 + k * .12) + 's"/>' +
+        '<ellipse class="lf" cx="' + (mx + (p[0] - 50) * .12).toFixed(1) + '" cy="' + (my + (p[1] - 50) * .12).toFixed(1) + '" rx="2.2" ry="1" transform="rotate(' + (ang - 35).toFixed(0) + ' ' + (mx + (p[0] - 50) * .12).toFixed(1) + ' ' + (my + (p[1] - 50) * .12).toFixed(1) + ')" style="--d:' + (.6 + k * .12) + 's"/>';
+    }).join('') + '</svg>';
+    return '<div class="sec chefsec"><h3>Chef’s <em class="gtext" style="font-style:italic">today</em></h3><span>tap a dish</span></div>' +
+      '<div class="cbloom' + (first ? ' go' : '') + '">' + svg +
+      '<div class="ccore"><span>#Chefs<br>Today<br>Special</span></div>' +
+      L.map(function (c, k) {
+        var x = byId(c.id), inC = S.cart[x.id];
+        return '<div class="cpetal p' + k + '" style="--d:' + (.35 + k * .14) + 's">' +
+          '<button class="cph" data-a="open" data-v="' + x.id + '" aria-label="See ' + esc(x.name) + '"><img src="img/' + x.id + '.jpg" alt="" loading="lazy" decoding="async"></button>' +
+          (inC ? '<span class="cok" aria-label="In your order">✓</span>' : '<button class="cplus" data-a="add" data-v="' + x.id + '" aria-label="Add ' + esc(x.name) + '">+</button>') +
+          '<b>' + x.name + '</b><i>' + rs(x.price) + '</i></div>';
+      }).join('') + '</div>';
   }
   function chartsHTML() {
     return '<div class="sec"><h3>Topping the <em class="gtext" style="font-style:italic">charts</em></h3><span>#ChefsSpecial · today</span></div><div class="charts">' +
