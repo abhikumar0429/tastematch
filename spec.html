@@ -41,6 +41,9 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
 .card b { display: block; margin-bottom: 4px; }
 .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+.card .tag { display: inline-block; margin-bottom: 8px; font-size: .62rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.card .need { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.card .need b { display: inline; margin: 0; }
 .dots li { position: relative; padding-left: 18px; margin-bottom: 8px; color: var(--muted); font-size: .95rem; }
 .dots li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .note { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: .84rem; }
@@ -52,33 +55,58 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   <img class="logo" src="logo-dark.svg" alt="TasteMatch">
 
   <h1>Order what’s <em>on your mind.</em></h1>
-  <p class="lead">TasteMatch MVP: QR ordering for cafés. A product solutioning case.</p>
+  <p class="lead">TasteMatch MVP: QR ordering for cafés, from a craving to the right dish in a couple of minutes. A product solutioning case.</p>
   <a class="cta" href="/">Try the demo →</a>
 
   <h2>Why cafés</h2>
   <div class="funnel"><span>Casual dining</span><span>Fine dine</span><span>Cafés &amp; breweries</span><i>→</i><span class="on">Cafés</span></div>
-  <p>Lots of first-timers, unfamiliar menus, busy staff.</p>
+  <p>Fine dine has staff to guide every guest, and breweries are mostly about drinks. Cafés have the gap: lots of first-timers, long unfamiliar menus (“V60? Shakshuka?”), and a few busy staff at peak hours.</p>
 
   <h2>The problem</h2>
-  <p>Guests know what they’re craving, but a menu is just names and prices. And when something great lands on the next table, there’s no easy way to order it.</p>
+  <ul class="dots">
+    <li><b>“I know what I feel like, not what it’s called.”</b> Guests think in cravings (“cold, not too sweet”), but a menu is just names and prices.</li>
+    <li><b>“Will it look like that?”</b> No photo, portion or ingredients, so they play safe and order the usual.</li>
+    <li><b>“What is that on the next table?”</b> Something great lands nearby and there’s no easy way to order it.</li>
+    <li><b>“Can someone take our order?”</b> Waiting to order, and again to pay, wastes time at busy hours.</li>
+  </ul>
 
   <h2>Who it’s for</h2>
-  <p>First-timers and groups at mid-sized cafés, and the café owners who want bigger bills and repeat visits.</p>
+  <div class="cards">
+    <div class="card"><span class="tag">Guest · first-timer</span><b>Riya, 27</b><p>Product designer, at a new café with a friend. Wants something light and not too sweet, hates asking busy staff, and decides by photos.</p><p class="need"><b>Needs:</b> pick fast, with confidence.</p></div>
+    <div class="card"><span class="tag">Guest · group</span><b>Arjun, 31</b><p>Out with 4 friends on a Saturday. Someone always spots a dish on the next table. Wants to order rounds and split the effort, not wait for a waiter.</p><p class="need"><b>Needs:</b> “Me too” ordering and easy pay.</p></div>
+    <div class="card"><span class="tag">Café owner</span><b>Kabir, 38</b><p>Runs a 40-seat café. Busy weekends, too few staff, guests who order the same safe dishes and rarely come back.</p><p class="need"><b>Needs:</b> faster tables, bigger bills, regulars.</p></div>
+  </div>
 
-  <h2>The MVP</h2>
+  <h2>How the MVP solves it</h2>
   <ol class="steps">
-    <li><span class="n">1</span><p><b>Scan</b> the table QR. No app.</p></li>
-    <li><span class="n">2</span><p><b>Pick</b> by craving, mood, the chef’s 4 specials, or what’s on the next table. Ask the AI barista (Claude): food questions only.</p></li>
-    <li><span class="n">3</span><p><b>See it</b>: the real dish, what’s in it, and its best pairing.</p></li>
-    <li><span class="n">4</span><p><b>Order</b> in the app or on WhatsApp. One “ready” ping.</p></li>
-    <li><span class="n">5</span><p><b>Pay</b> by UPI, card or WhatsApp Pay, share to Instagram, get 15% off next time.</p></li>
+    <li><span class="n">1</span><p><b>Scan</b> the table QR. No app, sign in with WhatsApp or a text code.</p></li>
+    <li><span class="n">2</span><p><b>Say what’s on your mind</b>: type a craving, tap a mood, pick one of the chef’s 4 specials, or ask the AI barista (Claude). It only talks food.</p></li>
+    <li><span class="n">3</span><p><b>Seen it on another table?</b> See dishes that just landed nearby and tap “Me too”.</p></li>
+    <li><span class="n">4</span><p><b>See it before ordering</b>: the real photo, portion, ingredients, allergens and a “how it’s made” clip. Served as shown, or remade.</p></li>
+    <li><span class="n">5</span><p><b>Order</b> in the app or on WhatsApp, with one “Better together” pairing. Then one “ready” message, no spam.</p></li>
+    <li><span class="n">6</span><p><b>Pay</b> from the phone by UPI, card or WhatsApp Pay, rate the dish, share it to Instagram, and get 15% off the next visit.</p></li>
   </ol>
+
+  <h2>What it changes</h2>
+  <div class="cards">
+    <div class="card"><b>For Riya</b><p>Orders in a couple of minutes and gets what she pictured.</p></div>
+    <div class="card"><b>For Arjun</b><p>Orders the dish he spotted in one tap, and pays without waiting.</p></div>
+    <div class="card"><b>For Kabir</b><p>Faster table turns, bigger bills from pairings, and guests who come back.</p></div>
+  </div>
+
+  <h2>How we’ll measure it</h2>
+  <ul class="dots">
+    <li><b>Time to first order:</b> from scanning the QR, target under 3 minutes.</li>
+    <li><b>“Looked like the photo”:</b> share of dishes rated as expected.</li>
+    <li><b>Pairing take-rate:</b> orders that add the suggested match.</li>
+    <li><b>Return visits:</b> guests back within 30 days.</li>
+  </ul>
 
   <h2>Phase 2: growth</h2>
   <ul class="dots">
-    <li><b>Acquisition:</b> table QRs and dishes shared on Instagram.</li>
+    <li><b>Acquisition:</b> table QRs and dishes shared on Instagram, tagged to the café.</li>
     <li><b>Activation:</b> first order within a couple of minutes.</li>
-    <li><b>Retention:</b> next-visit offer and one-tap “same again”.</li>
+    <li><b>Retention:</b> next-visit offer and one-tap “same again” on WhatsApp.</li>
   </ul>
 
   <p class="note">A clickable prototype: payments, WhatsApp and sign-in are simulated; the AI barista runs on Claude. <a href="/">Open the demo</a>, ideally on your phone.</p>
